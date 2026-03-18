@@ -1,0 +1,26 @@
+import { useState } from "react";
+import Navbar from "../components/Navbar";
+import Banner from "../components/Banner";
+import Offers from "../components/Offers";
+import Products from "../components/Products";
+import About from "../components/About";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import Cart from "../components/Cart";
+
+export default function StoreFront() {
+  const [cartOpen, setCartOpen] = useState(false);
+
+  return (
+    <div>
+      <Navbar onCartOpen={() => setCartOpen(true)} />
+      <Banner />
+      <Offers />
+      <Products />
+      <About />
+      <Contact />
+      <Footer />
+      <Cart open={cartOpen} onClose={() => setCartOpen(false)} />
+    </div>
+  );
+}

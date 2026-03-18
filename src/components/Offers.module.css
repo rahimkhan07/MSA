@@ -1,0 +1,35 @@
+.section { padding: 70px 24px; background: var(--light); }
+.title {
+  text-align: center; font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800; margin-bottom: 36px; color: var(--dark);
+}
+.title::after {
+  content: ''; display: block; width: 60px; height: 4px;
+  background: var(--primary); border-radius: 2px; margin: 10px auto 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px; max-width: 1200px; margin: 0 auto;
+}
+.card {
+  border-radius: 16px; padding: 32px 28px;
+  color: #fff; position: relative; overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+.circle {
+  position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+}
+.badge {
+  display: inline-block; background: rgba(255,255,255,0.25);
+  padding: 4px 14px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 1px; margin-bottom: 12px;
+}
+.card h3 { font-size: 1.25rem; margin-bottom: 8px; font-weight: 700; }
+.card p { font-size: 0.9rem; opacity: 0.88; }
+.empty { text-align: center; color: #aaa; grid-column: 1/-1; }

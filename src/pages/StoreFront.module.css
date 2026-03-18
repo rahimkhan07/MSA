@@ -1,0 +1,7 @@
+.footer {
+  background: var(--dark); color: #aaa;
+  text-align: center; padding: 28px 24px;
+  font-size: 0.85rem;
+}
+.footerLogo { margin-bottom: 10px; }
+.footerLogo img { height: 44px; width: auto; margin: 0 auto; object-fit: contain; opacity: 0.9; }

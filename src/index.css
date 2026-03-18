@@ -1,0 +1,21 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #ff6b35;
+  --primary-dark: #e85520;
+  --secondary: #ffd166;
+  --dark: #1a1a2e;
+  --text: #333;
+  --light: #f8f9fa;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', sans-serif; color: var(--text); background: #fff; }
+a { text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+img { display: block; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }

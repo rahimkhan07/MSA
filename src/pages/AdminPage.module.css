@@ -1,0 +1,140 @@
+/* ===== LOGIN ===== */
+.loginScreen {
+  min-height: 100vh; display: flex;
+}
+.loginLeft {
+  flex: 1; background: linear-gradient(145deg, #1a1a2e 0%, #ff6b35 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 48px; color: #fff;
+}
+.loginBrand { font-size: 1.6rem; font-weight: 900; margin-bottom: 48px; letter-spacing: 1px; }
+.loginLogo { height: 70px; width: auto; object-fit: contain; margin-bottom: 48px; display: block; }
+.loginLeft h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
+.loginLeft p { font-size: 1rem; opacity: 0.8; max-width: 340px; line-height: 1.6; }
+.loginRight {
+  width: 480px; display: flex; align-items: center; justify-content: center;
+  background: #f5f7fa; padding: 40px 32px;
+}
+.loginBox { width: 100%; max-width: 380px; }
+.loginBox h2 { font-size: 1.8rem; font-weight: 800; color: #1a1a2e; margin-bottom: 6px; }
+.loginSub { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+.inputGroup { margin-bottom: 18px; }
+.inputGroup label { display: block; font-size: 0.82rem; font-weight: 700; color: #555; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
+.inputGroup input {
+  width: 100%; padding: 13px 16px; border: 1.5px solid #e0e0e0;
+  border-radius: 10px; font-size: 0.95rem; outline: none;
+  background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.inputGroup input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255,107,53,0.12); }
+.passWrap { position: relative; }
+.passWrap input { padding-right: 48px; }
+.eyeBtn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; font-size: 1rem; cursor: pointer; opacity: 0.6;
+}
+.eyeBtn:hover { opacity: 1; }
+.errBox {
+  background: #fff0f0; border: 1px solid #fcc; color: #e63946;
+  padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 16px;
+}
+.loginBtn {
+  width: 100%; padding: 14px; background: var(--primary); color: #fff;
+  border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+  transition: background 0.2s, transform 0.1s; margin-bottom: 20px;
+}
+.loginBtn:hover { background: var(--primary-dark); }
+.loginBtn:active { transform: scale(0.98); }
+.loginHint {
+  background: #fff; border: 1px solid #e8e8e8; border-radius: 10px;
+  padding: 12px 16px; font-size: 0.82rem; color: #666; text-align: center;
+}
+.loginHint strong { color: var(--primary); }
+
+/* ===== PANEL LAYOUT ===== */
+.panel { display: flex; min-height: 100vh; background: #f0f2f5; }
+
+/* MOBILE TOP BAR */
+.mobileTopBar {
+  display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 56px; background: var(--dark); color: #fff;
+  align-items: center; justify-content: space-between; padding: 0 16px;
+}
+.drawerToggle, .mobileLogout {
+  background: none; border: none; color: #fff; font-size: 1.3rem; padding: 6px;
+}
+.mobileTitle { font-weight: 700; font-size: 1rem; color: var(--secondary); display: flex; align-items: center; }
+.mobileLogoImg { height: 36px; width: auto; object-fit: contain; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px; background: var(--dark); color: #fff;
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; height: 100vh; z-index: 150;
+  transition: transform 0.3s ease;
+}
+.sidebarHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.brand { display: flex; align-items: center; }
+.sidebarLogo { height: 44px; width: auto; object-fit: contain; }
+.closeDrawer { display: none; background: none; border: none; color: #aaa; font-size: 1.2rem; }
+.adminBadge {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1rem; flex-shrink: 0;
+}
+.adminName { font-size: 0.88rem; font-weight: 700; color: #fff; }
+.adminRole { font-size: 0.72rem; color: #aaa; margin-top: 2px; }
+.nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+.navLink {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px; color: #aaa; font-size: 0.92rem;
+  transition: all 0.2s; border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.navLink:hover { color: #fff; background: rgba(255,107,53,0.1); }
+.navLink.active { color: #fff; background: rgba(255,107,53,0.18); border-left-color: var(--primary); }
+.navIcon { font-size: 1.1rem; width: 22px; text-align: center; }
+.sidebarFooter { padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; }
+.viewSite {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px; background: rgba(255,255,255,0.06); border-radius: 8px;
+  color: #aaa; font-size: 0.85rem; transition: all 0.2s;
+}
+.viewSite:hover { background: rgba(255,255,255,0.12); color: var(--secondary); }
+.logoutBtn {
+  padding: 10px; background: rgba(255,107,53,0.15); color: var(--primary);
+  border: 1px solid rgba(255,107,53,0.4); border-radius: 8px;
+  font-size: 0.88rem; font-weight: 600; transition: all 0.2s;
+}
+.logoutBtn:hover { background: var(--primary); color: #fff; }
+
+/* MAIN */
+.main { margin-left: 250px; flex: 1; padding: 36px 32px; min-height: 100vh; }
+
+/* DRAWER OVERLAY */
+.drawerOverlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 140;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .loginLeft { display: none; }
+  .loginRight { width: 100%; }
+}
+@media (max-width: 768px) {
+  .mobileTopBar { display: flex; }
+  .sidebar { transform: translateX(-100%); top: 0; }
+  .sidebar.drawerOpen { transform: translateX(0); }
+  .closeDrawer { display: block; }
+  .drawerOverlay { display: block; }
+  .main { margin-left: 0; padding: 80px 16px 24px; }
+}
