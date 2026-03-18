@@ -5,6 +5,8 @@ import OffersTab from "../admin/OffersTab";
 import ProductsTab from "../admin/ProductsTab";
 import DashboardTab from "../admin/DashboardTab";
 import OrdersTab from "../admin/OrdersTab";
+import MessagesTab from "../admin/MessagesTab";
+import { useStore } from "../context/StoreContext";
 import styles from "./AdminPage.module.css";
 
 const ADMIN_USER = "snackadmin";
@@ -13,6 +15,7 @@ const ADMIN_PASS = "Snack@2026";
 const NAV = [
   { to: "dashboard", icon: "📊", label: "Dashboard" },
   { to: "orders",    icon: "🧾", label: "Orders"    },
+  { to: "messages",  icon: "✉️", label: "Messages"  },
   { to: "banners",   icon: "🖼️", label: "Banners"   },
   { to: "offers",    icon: "🏷️", label: "Offers"    },
   { to: "products",  icon: "📦", label: "Products"  },
@@ -26,6 +29,8 @@ export default function AdminPage() {
   const [showPass, setShowPass] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const navigate = useNavigate();
+  const { messages } = useStore();
+  const unreadCount = messages.filter((m) => !m.read).length;
 
   const login = () => {
     if (user === ADMIN_USER && pass === ADMIN_PASS) {
@@ -80,6 +85,9 @@ export default function AdminPage() {
               onClick={() => setDrawerOpen(false)}>
               <span className={styles.navIcon}>{icon}</span>
               <span>{label}</span>
+              {to === "messages" && unreadCount > 0 && (
+                <span className={styles.navBadge}>{unreadCount}</span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -94,6 +102,7 @@ export default function AdminPage() {
         <Routes>
           <Route path="dashboard" element={<DashboardTab />} />
           <Route path="orders"    element={<OrdersTab />} />
+          <Route path="messages"  element={<MessagesTab />} />
           <Route path="banners"   element={<BannersTab />} />
           <Route path="offers"    element={<OffersTab />} />
           <Route path="products"  element={<ProductsTab />} />

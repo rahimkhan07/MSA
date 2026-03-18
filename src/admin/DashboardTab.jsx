@@ -3,15 +3,17 @@ import { NavLink } from "react-router-dom";
 import styles from "./DashboardTab.module.css";
 
 export default function DashboardTab() {
-  const { products, banners, offers, orders } = useStore();
+  const { products, banners, offers, orders, messages } = useStore();
   const revenue = orders.filter((o) => o.status !== "Cancelled").reduce((s, o) => s + o.total, 0);
   const pending = orders.filter((o) => o.status === "Pending").length;
+  const unreadMsgs = messages.filter((m) => !m.read).length;
 
   const stats = [
-    { label: "Total Orders",   value: orders.length,   icon: "🧾", color: "#ff6b35", link: "/admin/orders"   },
-    { label: "Pending Orders", value: pending,          icon: "⏳", color: "#f59e0b", link: "/admin/orders"   },
-    { label: "Total Products", value: products.length, icon: "📦", color: "#2a9d8f", link: "/admin/products" },
-    { label: "Revenue",        value: `₹${revenue.toFixed(0)}`, icon: "💰", color: "#16a34a", link: "/admin/orders" },
+    { label: "Total Orders",    value: orders.length,   icon: "🧾", color: "#ff6b35", link: "/admin/orders"   },
+    { label: "Pending Orders",  value: pending,          icon: "⏳", color: "#f59e0b", link: "/admin/orders"   },
+    { label: "Total Products",  value: products.length, icon: "📦", color: "#2a9d8f", link: "/admin/products" },
+    { label: "Revenue",         value: `₹${revenue.toFixed(0)}`, icon: "💰", color: "#16a34a", link: "/admin/orders" },
+    { label: "Unread Messages", value: unreadMsgs,      icon: "✉️", color: "#6a0572", link: "/admin/messages" },
   ];
 
   const categories = ["chips", "snacks", "nuts"];
@@ -120,10 +122,12 @@ export default function DashboardTab() {
       {/* Quick actions */}
       <div className={styles.card} style={{ marginTop: 0 }}>
         <div className={styles.cardHeader}><h3>Quick Actions</h3></div>
-        <div className={styles.cardHeader}><h3>Quick Actions</h3></div>
         <div className={styles.quickGrid}>
           <NavLink to="/admin/orders" className={styles.quickBtn} style={{ background: "#fff3ee", color: "#ff6b35" }}>
             <span>🧾</span> View Orders
+          </NavLink>
+          <NavLink to="/admin/messages" className={styles.quickBtn} style={{ background: "#f5eeff", color: "#6a0572" }}>
+            <span>✉️</span> Messages
           </NavLink>
           <NavLink to="/admin/products" className={styles.quickBtn} style={{ background: "#e8f8f5", color: "#2a9d8f" }}>
             <span>📦</span> Add Product

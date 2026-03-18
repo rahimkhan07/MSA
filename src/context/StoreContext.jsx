@@ -18,6 +18,7 @@ export function StoreProvider({ children }) {
   const [products, setProductsState] = useState(() => load("sz_products", defaultProducts));
   const [cart,     setCartState]     = useState(() => load("sz_cart",     []));
   const [orders,   setOrdersState]   = useState(() => load("sz_orders",   []));
+  const [messages, setMessagesState] = useState(() => load("sz_messages", []));
   const [toast,    setToast]         = useState(null);
 
   const persist = (key, setter) => (val) => {
@@ -30,6 +31,7 @@ export function StoreProvider({ children }) {
   const setProducts = persist("sz_products", setProductsState);
   const setCart     = persist("sz_cart",     setCartState);
   const setOrders   = persist("sz_orders",   setOrdersState);
+  const setMessages = persist("sz_messages", setMessagesState);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -105,6 +107,38 @@ export function StoreProvider({ children }) {
     });
   }, []);
 
+  const addMessage = useCallback((formData) => {
+    const newMsg = {
+      id: Date.now(),
+      name: formData.name,
+      email: formData.email,
+      message: formData.message,
+      date: new Date().toISOString(),
+      read: false,
+    };
+    setMessages((prev) => {
+      const updated = [newMsg, ...prev];
+      localStorage.setItem("sz_messages", JSON.stringify(updated));
+      return updated;
+    });
+  }, []);
+
+  const markMessageRead = useCallback((id) => {
+    setMessages((prev) => {
+      const updated = prev.map((m) => m.id === id ? { ...m, read: true } : m);
+      localStorage.setItem("sz_messages", JSON.stringify(updated));
+      return updated;
+    });
+  }, []);
+
+  const deleteMessage = useCallback((id) => {
+    setMessages((prev) => {
+      const updated = prev.filter((m) => m.id !== id);
+      localStorage.setItem("sz_messages", JSON.stringify(updated));
+      return updated;
+    });
+  }, []);
+
   const cartCount = cart.reduce((s, c) => s + c.qty, 0);
   const cartTotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
 
@@ -116,6 +150,7 @@ export function StoreProvider({ children }) {
       cart, addToCart, removeFromCart, changeQty,
       cartCount, cartTotal,
       orders, placeOrder, updateOrderStatus, deleteOrder,
+      messages, addMessage, markMessageRead, deleteMessage,
       toast, showToast,
     }}>
       {children}

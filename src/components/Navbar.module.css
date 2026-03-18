@@ -112,7 +112,7 @@
 ══════════════════════════════ */
 @media (max-width: 768px) {
   .links   { display: none; }
-  .cartBtn { display: none; }   /* cart is in bottom nav on mobile */
+  .cartBtn { display: none; }
   .bottomNav    { display: flex; }
-  .bottomSpacer { display: block; }
+  .bottomSpacer { display: block; height: 76px; }
 }

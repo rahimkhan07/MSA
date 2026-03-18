@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useStore } from "../context/StoreContext";
 import styles from "./Contact.module.css";
 
 const CONTACT_CHANNELS = [
@@ -32,6 +33,7 @@ const CONTACT_CHANNELS = [
 ];
 
 export default function Contact() {
+  const { addMessage } = useStore();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -39,6 +41,7 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
+    addMessage(form);
     setSent(true);
     setForm({ name: "", email: "", message: "" });
     setTimeout(() => setSent(false), 4000);

@@ -8,6 +8,7 @@
   --light: #f8f9fa;
   --radius: 12px;
   --shadow: 0 4px 20px rgba(0,0,0,0.1);
+  --bottom-nav-h: 0px;
 }
 html { scroll-behavior: smooth; }
 body { font-family: 'Segoe UI', sans-serif; color: var(--text); background: #fff; }
@@ -19,3 +20,17 @@ img { display: block; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #f1f1f1; }
 ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* ── Mobile bottom nav clearance ── */
+@media (max-width: 768px) {
+  :root { --bottom-nav-h: 60px; }
+
+  /* anchor links land above the bottom nav */
+  html { scroll-padding-bottom: calc(var(--bottom-nav-h) + 8px); }
+
+  /* every section gets breathing room at the bottom */
+  section { padding-bottom: calc(var(--bottom-nav-h) + 16px) !important; }
+
+  /* the very last element before footer never hides behind the bar */
+  #root > div > *:last-child { padding-bottom: var(--bottom-nav-h); }
+}

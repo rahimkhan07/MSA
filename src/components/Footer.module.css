@@ -73,3 +73,8 @@
   .grid { grid-template-columns: 1fr; gap: 28px; }
   .bottom { flex-direction: column; text-align: center; }
 }
+
+/* push footer content above the fixed bottom nav on mobile */
+@media (max-width: 768px) {
+  .inner { padding-bottom: 72px; }
+}
