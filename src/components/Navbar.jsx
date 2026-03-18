@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 
 export default function Navbar({ onCartOpen }) {
   const { cartCount } = useStore();
+  const user = (() => { try { return JSON.parse(localStorage.getItem("sz_user")); } catch { return null; } })();
 
   return (
     <>
@@ -30,10 +31,18 @@ export default function Navbar({ onCartOpen }) {
           <a href="#contact">Contact</a>
           <Link to="/admin" className={styles.adminLink}>🔒 Admin</Link>
         </div>
-        <button className={styles.cartBtn} onClick={onCartOpen} aria-label="Open cart">
-          🛒
-          {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
-        </button>
+        <div className={styles.navRight}>
+          {user && user.via !== "skip" && (
+            <div className={styles.userChip} title={user.phone}>
+              <span className={styles.userAvatar}>{user.name.charAt(0).toUpperCase()}</span>
+              <span className={styles.userName}>{user.name.split(" ")[0]}</span>
+            </div>
+          )}
+          <button className={styles.cartBtn} onClick={onCartOpen} aria-label="Open cart">
+            🛒
+            {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
+          </button>
+        </div>
       </nav>
 
       {/* ── BOTTOM NAV BAR (mobile only) ── */}

@@ -7,12 +7,14 @@ import About from "../components/About";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import Cart from "../components/Cart";
+import AuthModal from "../components/AuthModal";
 
 export default function StoreFront() {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
     <div>
+      <AuthModal />
       <Navbar onCartOpen={() => setCartOpen(true)} />
       <Banner />
       <Offers />
