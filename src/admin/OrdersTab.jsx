@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../context/StoreContext";
+import { MdReceipt, MdDelete, MdClose, MdPerson, MdInventory } from "react-icons/md";
 import styles from "./OrdersTab.module.css";
 
 const STATUS_COLORS = {
@@ -35,7 +36,7 @@ export default function OrdersTab() {
     <div className={styles.wrap}>
       <div className={styles.pageHeader}>
         <div>
-          <h2 className={styles.pageTitle}>🧾 Orders</h2>
+          <h2 className={styles.pageTitle}><MdReceipt style={{ verticalAlign: "middle", marginRight: 8 }} />Orders</h2>
           <p className={styles.pageSub}>View and manage all customer orders.</p>
         </div>
         <div className={styles.headerStats}>
@@ -69,7 +70,7 @@ export default function OrdersTab() {
 
       {filtered.length === 0 ? (
         <div className={styles.emptyState}>
-          <span>🧾</span>
+          <MdReceipt size={48} color="#ddd" />
           <p>{orders.length === 0 ? "No orders yet. Orders will appear here after customers checkout." : "No orders match your filter."}</p>
         </div>
       ) : (
@@ -108,7 +109,7 @@ export default function OrdersTab() {
                   <td>
                     <div className={styles.actions}>
                       <button className={styles.viewBtn} onClick={() => setSelected(order)}>View</button>
-                      <button className={styles.delBtn} onClick={() => { if (window.confirm("Delete this order?")) deleteOrder(order.id); }}>🗑</button>
+                      <button className={styles.delBtn} onClick={() => { if (window.confirm("Delete this order?")) deleteOrder(order.id); }}><MdDelete size={16} /></button>
                     </div>
                   </td>
                 </tr>
@@ -133,13 +134,13 @@ function OrderModal({ order, onClose, onStatusChange }) {
             <h3>Order Details</h3>
             <span className={styles.modalOrderId}>{order.orderId}</span>
           </div>
-          <button className={styles.modalClose} onClick={onClose}>✕</button>
+          <button className={styles.modalClose} onClick={onClose}><MdClose size={16} /></button>
         </div>
 
         <div className={styles.modalBody}>
           {/* Customer Info */}
           <div className={styles.section}>
-            <div className={styles.sectionTitle}>👤 Customer Information</div>
+            <div className={styles.sectionTitle}><MdPerson style={{ verticalAlign: "middle", marginRight: 6 }} />Customer Information</div>
             <div className={styles.infoGrid}>
               <div className={styles.infoItem}>
                 <label>Full Name</label>
@@ -158,7 +159,7 @@ function OrderModal({ order, onClose, onStatusChange }) {
 
           {/* Order Items */}
           <div className={styles.section}>
-            <div className={styles.sectionTitle}>📦 Order Items</div>
+            <div className={styles.sectionTitle}><MdInventory style={{ verticalAlign: "middle", marginRight: 6 }} />Order Items</div>
             <div className={styles.itemsList}>
               {order.items.map((item) => (
                 <div key={item.id} className={styles.modalItem}>
@@ -181,7 +182,7 @@ function OrderModal({ order, onClose, onStatusChange }) {
 
           {/* Status & Meta */}
           <div className={styles.section}>
-            <div className={styles.sectionTitle}>📋 Order Info</div>
+            <div className={styles.sectionTitle}><MdReceipt style={{ verticalAlign: "middle", marginRight: 6 }} />Order Info</div>
             <div className={styles.infoGrid}>
               <div className={styles.infoItem}>
                 <label>Order Date</label>

@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { useStore } from "../context/StoreContext";
+import {
+  MdShoppingCart, MdShoppingBag, MdClose, MdDelete,
+  MdArrowBack, MdCheckCircle, MdListAlt,
+} from "react-icons/md";
 import styles from "./Cart.module.css";
 
 const EMPTY_FORM = { name: "", phone: "", address: "" };
@@ -48,12 +52,12 @@ export default function Cart({ open, onClose }) {
         {step === "cart" && (
           <>
             <div className={styles.header}>
-              <h3>🛒 Your Cart</h3>
-              <button onClick={handleClose} aria-label="Close">✕</button>
+              <h3><MdShoppingCart style={{ verticalAlign: "middle", marginRight: 6 }} />Your Cart</h3>
+              <button onClick={handleClose} aria-label="Close"><MdClose size={20} /></button>
             </div>
             <div className={styles.items}>
               {cart.length === 0 ? (
-                <div className={styles.empty}><span>🛍️</span><p>Your cart is empty</p></div>
+                <div className={styles.empty}><MdShoppingBag size={48} /><p>Your cart is empty</p></div>
               ) : (
                 cart.map((item) => (
                   <div key={item.id} className={styles.item}>
@@ -69,7 +73,7 @@ export default function Cart({ open, onClose }) {
                       <button className={styles.qtyBtn} onClick={() => changeQty(item.id, -1)}>−</button>
                       <span className={styles.qty}>{item.qty}</span>
                       <button className={styles.qtyBtn} onClick={() => changeQty(item.id, 1)}>+</button>
-                      <button className={styles.removeBtn} onClick={() => removeFromCart(item.id)}>🗑</button>
+                      <button className={styles.removeBtn} onClick={() => removeFromCart(item.id)}><MdDelete size={16} /></button>
                     </div>
                   </div>
                 ))
@@ -90,9 +94,9 @@ export default function Cart({ open, onClose }) {
         {step === "checkout" && (
           <>
             <div className={styles.header}>
-              <button className={styles.backBtn} onClick={() => setStep("cart")}>← Back</button>
+              <button className={styles.backBtn} onClick={() => setStep("cart")}><MdArrowBack size={18} /> Back</button>
               <h3>Checkout</h3>
-              <button onClick={handleClose}>✕</button>
+              <button onClick={handleClose}><MdClose size={20} /></button>
             </div>
             <div className={styles.items}>
               {/* Order summary */}
@@ -111,7 +115,7 @@ export default function Cart({ open, onClose }) {
 
               {/* Customer form */}
               <div className={styles.formSection}>
-                <div className={styles.formTitle}>📋 Delivery Details</div>
+                <div className={styles.formTitle}><MdListAlt style={{ verticalAlign: "middle", marginRight: 6 }} />Delivery Details</div>
 
                 <div className={styles.formGroup}>
                   <label>Full Name *</label>
@@ -148,10 +152,10 @@ export default function Cart({ open, onClose }) {
           <>
             <div className={styles.header}>
               <h3>Order Placed</h3>
-              <button onClick={handleClose}>✕</button>
+              <button onClick={handleClose}><MdClose size={20} /></button>
             </div>
             <div className={styles.successWrap}>
-              <div className={styles.successIcon}>🎉</div>
+              <div className={styles.successIcon}><MdCheckCircle size={64} color="#22c55e" /></div>
               <h3>Thank you!</h3>
               <p>Your order has been placed successfully.</p>
               <div className={styles.orderIdBox}>

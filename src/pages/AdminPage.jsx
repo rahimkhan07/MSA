@@ -1,5 +1,10 @@
 import { useState } from "react";
 import { Routes, Route, NavLink, useNavigate, Navigate } from "react-router-dom";
+import {
+  MdDashboard, MdReceipt, MdMessage, MdImage,
+  MdLocalOffer, MdInventory, MdMenu, MdClose,
+  MdLogout, MdOpenInNew, MdVisibility, MdVisibilityOff, MdWarning, MdKey,
+} from "react-icons/md";
 import BannersTab from "../admin/BannersTab";
 import OffersTab from "../admin/OffersTab";
 import ProductsTab from "../admin/ProductsTab";
@@ -13,12 +18,12 @@ const ADMIN_USER = "snackadmin";
 const ADMIN_PASS = "Snack@2026";
 
 const NAV = [
-  { to: "dashboard", icon: "📊", label: "Dashboard" },
-  { to: "orders",    icon: "🧾", label: "Orders"    },
-  { to: "messages",  icon: "✉️", label: "Messages"  },
-  { to: "banners",   icon: "🖼️", label: "Banners"   },
-  { to: "offers",    icon: "🏷️", label: "Offers"    },
-  { to: "products",  icon: "📦", label: "Products"  },
+  { to: "dashboard", Icon: MdDashboard,  label: "Dashboard" },
+  { to: "orders",    Icon: MdReceipt,    label: "Orders"    },
+  { to: "messages",  Icon: MdMessage,    label: "Messages"  },
+  { to: "banners",   Icon: MdImage,      label: "Banners"   },
+  { to: "offers",    Icon: MdLocalOffer, label: "Offers"    },
+  { to: "products",  Icon: MdInventory,  label: "Products"  },
 ];
 
 export default function AdminPage() {
@@ -55,9 +60,9 @@ export default function AdminPage() {
     <div className={styles.panel}>
       {/* Mobile top bar */}
       <div className={styles.mobileTopBar}>
-        <button className={styles.drawerToggle} onClick={() => setDrawerOpen(true)}>☰</button>
+        <button className={styles.drawerToggle} onClick={() => setDrawerOpen(true)}><MdMenu size={22} /></button>
         <span className={styles.mobileTitle}><img src="/logo.png" alt="MAS National Enterprises" className={styles.mobileLogoImg} /></span>
-        <button className={styles.mobileLogout} onClick={logout}>⬅</button>
+        <button className={styles.mobileLogout} onClick={logout}><MdLogout size={20} /></button>
       </div>
 
       {/* Drawer overlay */}
@@ -69,7 +74,7 @@ export default function AdminPage() {
           <div className={styles.brand}>
             <img src="/logo.png" alt="MAS National Enterprises" className={styles.sidebarLogo} />
           </div>
-          <button className={styles.closeDrawer} onClick={() => setDrawerOpen(false)}>✕</button>
+          <button className={styles.closeDrawer} onClick={() => setDrawerOpen(false)}><MdClose size={18} /></button>
         </div>
         <div className={styles.adminBadge}>
           <div className={styles.avatar}>A</div>
@@ -79,11 +84,11 @@ export default function AdminPage() {
           </div>
         </div>
         <nav className={styles.nav}>
-          {NAV.map(({ to, icon, label }) => (
+          {NAV.map(({ to, Icon, label }) => (
             <NavLink key={to} to={`/admin/${to}`}
               className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ""}`}
               onClick={() => setDrawerOpen(false)}>
-              <span className={styles.navIcon}>{icon}</span>
+              <span className={styles.navIcon}><Icon size={18} /></span>
               <span>{label}</span>
               {to === "messages" && unreadCount > 0 && (
                 <span className={styles.navBadge}>{unreadCount}</span>
@@ -92,8 +97,8 @@ export default function AdminPage() {
           ))}
         </nav>
         <div className={styles.sidebarFooter}>
-          <a href="/" className={styles.viewSite} target="_blank" rel="noreferrer">↗ View Store</a>
-          <button className={styles.logoutBtn} onClick={logout}>⬅ Logout</button>
+          <a href="/" className={styles.viewSite} target="_blank" rel="noreferrer"><MdOpenInNew size={14} style={{ marginRight: 4, verticalAlign: "middle" }} />View Store</a>
+          <button className={styles.logoutBtn} onClick={logout}><MdLogout size={14} style={{ marginRight: 4, verticalAlign: "middle" }} />Logout</button>
         </div>
       </aside>
 
@@ -120,7 +125,7 @@ function LoginScreen({ user, setUser, pass, setPass, showPass, setShowPass, err,
         <div className={styles.loginBrand}>
           <img src="/logo.png" alt="MAS National Enterprises" className={styles.loginLogo} />
         </div>
-        <h1>Welcome back,<br/>Admin 👋</h1>
+        <h1>Welcome back,<br/>Admin</h1>
         <p>Manage your store, products, banners and offers all in one place.</p>
       </div>
       <div className={styles.loginRight}>
@@ -140,14 +145,15 @@ function LoginScreen({ user, setUser, pass, setPass, showPass, setShowPass, err,
                 onChange={(e) => setPass(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && login()} />
               <button type="button" className={styles.eyeBtn} onClick={() => setShowPass(!showPass)}>
-                {showPass ? "🙈" : "👁️"}
+                {showPass ? <MdVisibilityOff size={18} /> : <MdVisibility size={18} />}
               </button>
             </div>
           </div>
-          {err && <div className={styles.errBox}>⚠️ {err}</div>}
+          {err && <div className={styles.errBox}><MdWarning size={15} style={{ marginRight: 5, verticalAlign: "middle" }} />{err}</div>}
           <button className={styles.loginBtn} onClick={login}>Login to Dashboard →</button>
           <div className={styles.loginHint}>
-            <span>🔑</span> Username: <strong>snackadmin</strong> &nbsp;|&nbsp; Password: <strong>Snack@2026</strong>
+            <MdKey size={14} style={{ marginRight: 4, verticalAlign: "middle" }} />
+            Username: <strong>snackadmin</strong> &nbsp;|&nbsp; Password: <strong>Snack@2026</strong>
           </div>
         </div>
       </div>

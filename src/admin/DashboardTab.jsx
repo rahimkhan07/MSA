@@ -1,5 +1,9 @@
 import { useStore } from "../context/StoreContext";
 import { NavLink } from "react-router-dom";
+import {
+  MdReceipt, MdHourglassEmpty, MdInventory, MdAttachMoney,
+  MdMessage, MdStorefront, MdImage, MdLocalOffer,
+} from "react-icons/md";
 import styles from "./DashboardTab.module.css";
 
 export default function DashboardTab() {
@@ -9,11 +13,11 @@ export default function DashboardTab() {
   const unreadMsgs = messages.filter((m) => !m.read).length;
 
   const stats = [
-    { label: "Total Orders",    value: orders.length,   icon: "🧾", color: "#ff6b35", link: "/admin/orders"   },
-    { label: "Pending Orders",  value: pending,          icon: "⏳", color: "#f59e0b", link: "/admin/orders"   },
-    { label: "Total Products",  value: products.length, icon: "📦", color: "#2a9d8f", link: "/admin/products" },
-    { label: "Revenue",         value: `₹${revenue.toFixed(0)}`, icon: "💰", color: "#16a34a", link: "/admin/orders" },
-    { label: "Unread Messages", value: unreadMsgs,      icon: "✉️", color: "#6a0572", link: "/admin/messages" },
+    { label: "Total Orders",    value: orders.length,            Icon: MdReceipt,        color: "#ff6b35", link: "/admin/orders"   },
+    { label: "Pending Orders",  value: pending,                  Icon: MdHourglassEmpty, color: "#f59e0b", link: "/admin/orders"   },
+    { label: "Total Products",  value: products.length,          Icon: MdInventory,      color: "#2a9d8f", link: "/admin/products" },
+    { label: "Revenue",         value: `₹${revenue.toFixed(0)}`, Icon: MdAttachMoney,    color: "#16a34a", link: "/admin/orders"   },
+    { label: "Unread Messages", value: unreadMsgs,               Icon: MdMessage,        color: "#6a0572", link: "/admin/messages" },
   ];
 
   const categories = ["chips", "snacks", "nuts"];
@@ -32,7 +36,7 @@ export default function DashboardTab() {
       <div className={styles.statsGrid}>
         {stats.map((s) => (
           <NavLink to={s.link} key={s.label} className={styles.statCard} style={{ borderTop: `4px solid ${s.color}` }}>
-            <div className={styles.statIcon} style={{ background: s.color + "22", color: s.color }}>{s.icon}</div>
+            <div className={styles.statIcon} style={{ background: s.color + "22", color: s.color }}><s.Icon size={22} /></div>
             <div className={styles.statInfo}>
               <div className={styles.statValue}>{s.value}</div>
               <div className={styles.statLabel}>{s.label}</div>
@@ -105,7 +109,7 @@ export default function DashboardTab() {
         {orders.length === 0 && <p className={styles.empty}>No orders yet.</p>}
         {orders.slice(0, 5).map((o) => (
           <div key={o.id} className={styles.rowItem}>
-            <div className={styles.orderIcon}>🧾</div>
+            <div className={styles.orderIcon}><MdReceipt size={20} color="#ff6b35" /></div>
             <div className={styles.rowInfo}>
               <strong>{o.customer.name}</strong>
               <span>{o.orderId} · {o.items.reduce((s,i)=>s+i.qty,0)} items</span>
@@ -124,19 +128,19 @@ export default function DashboardTab() {
         <div className={styles.cardHeader}><h3>Quick Actions</h3></div>
         <div className={styles.quickGrid}>
           <NavLink to="/admin/orders" className={styles.quickBtn} style={{ background: "#fff3ee", color: "#ff6b35" }}>
-            <span>🧾</span> View Orders
+            <MdReceipt size={18} /> View Orders
           </NavLink>
           <NavLink to="/admin/messages" className={styles.quickBtn} style={{ background: "#f5eeff", color: "#6a0572" }}>
-            <span>✉️</span> Messages
+            <MdMessage size={18} /> Messages
           </NavLink>
           <NavLink to="/admin/products" className={styles.quickBtn} style={{ background: "#e8f8f5", color: "#2a9d8f" }}>
-            <span>📦</span> Add Product
+            <MdInventory size={18} /> Add Product
           </NavLink>
           <NavLink to="/admin/banners" className={styles.quickBtn} style={{ background: "#ffeef0", color: "#e63946" }}>
-            <span>🖼️</span> Add Banner
+            <MdImage size={18} /> Add Banner
           </NavLink>
           <NavLink to="/admin/offers" className={styles.quickBtn} style={{ background: "#f0eeff", color: "#6a0572" }}>
-            <span>🏷️</span> Add Offer
+            <MdLocalOffer size={18} /> Add Offer
           </NavLink>
         </div>
       </div>

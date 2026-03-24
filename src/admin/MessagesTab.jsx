@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../context/StoreContext";
+import { MdEmail, MdDelete, MdClose, MdReply } from "react-icons/md";
 import styles from "./MessagesTab.module.css";
 import tabStyles from "./AdminTab.module.css";
 
@@ -72,7 +73,7 @@ export default function MessagesTab() {
 
       {filtered.length === 0 ? (
         <div className={tabStyles.emptyState}>
-          <span>✉️</span>
+          <MdEmail size={48} color="#ddd" />
           <p>{messages.length === 0 ? "No messages yet. They'll appear here when visitors contact you." : "No messages match your search."}</p>
         </div>
       ) : (
@@ -97,7 +98,7 @@ export default function MessagesTab() {
                 className={styles.delBtn}
                 onClick={(e) => { e.stopPropagation(); handleDelete(msg.id); }}
                 title="Delete"
-              >🗑️</button>
+              ><MdDelete size={16} /></button>
             </div>
           ))}
         </div>
@@ -113,7 +114,7 @@ export default function MessagesTab() {
                 <strong className={styles.modalName}>{selected.name}</strong>
                 <div className={styles.modalEmail}>{selected.email}</div>
               </div>
-              <button className={styles.modalClose} onClick={() => setSelected(null)}>✕</button>
+              <button className={styles.modalClose} onClick={() => setSelected(null)}><MdClose size={16} /></button>
             </div>
             <div className={styles.modalDate}>{fmt(selected.date)}</div>
             <div className={styles.modalMsg}>{selected.message}</div>
@@ -122,13 +123,13 @@ export default function MessagesTab() {
                 href={`mailto:${selected.email}?subject=Re: Your message to MAS National Enterprises`}
                 className={styles.replyBtn}
               >
-                ✉️ Reply via Email
+                <MdReply size={15} style={{ verticalAlign: "middle", marginRight: 5 }} />Reply via Email
               </a>
               <button
                 className={styles.modalDelBtn}
                 onClick={() => handleDelete(selected.id)}
               >
-                🗑️ Delete
+                <MdDelete size={15} style={{ verticalAlign: "middle", marginRight: 5 }} />Delete
               </button>
             </div>
           </div>
